@@ -153,20 +153,19 @@ export default function Calendar() {
     setFlipDir(dir);
     setIsFlipping(true);
 
-    // Phase 1: flip-out runs for 300ms, content is hidden at this point
+    // Phase 1: content swap at the "peak" of the flip (approx 48% of 0.5s)
     setTimeout(() => {
-      // Swap state while content is invisible
       setCurrentDate(d => dir === 'next' ? addMonths(d, 1) : subMonths(d, 1));
       setRangeStart(null);
       setRangeEnd(null);
       setHoverDate(null);
-    }, 280);
+    }, 240);
 
-    // Phase 2: flip-in completes at 600ms total
+    // Phase 2: transition finish (matching the 0.5s CSS duration)
     setTimeout(() => {
       setIsFlipping(false);
       setFlipDir('');
-    }, 600);
+    }, 500);
   }, [isFlipping]);
 
   /* ── Keyboard & close picker on outside click ── */

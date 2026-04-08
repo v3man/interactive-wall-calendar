@@ -26,7 +26,8 @@
     0 8px 30px -6px rgba(0,0,0,.15),
     0 30px 60px -12px rgba(0,0,0,.1);
   transition: box-shadow .4s ease, background .3s ease;
-  perspective: 1800px;
+  perspective: 1200px;
+  will-change: transform;
 }
 
 .wall-cal:hover {
@@ -98,18 +99,20 @@
   border-radius: 20px 20px 0 0;
   overflow: hidden;
   opacity: 0;
-  transition: opacity .5s ease;
+  transition: opacity .4s ease;
   transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
 }
 
 .hero.loaded { opacity: 1; }
 
 /* 3D Flip */
 .hero.flip-next {
-  animation: flipDown .7s cubic-bezier(.45,.05,.55,.95);
+  animation: flipDown .5s cubic-bezier(.4,0,.2,1);
 }
 .hero.flip-prev {
-  animation: flipUp .7s cubic-bezier(.45,.05,.55,.95);
+  animation: flipUp .5s cubic-bezier(.4,0,.2,1);
 }
 
 @keyframes flipDown {
@@ -144,8 +147,15 @@
 }
 
 @keyframes shimmer {
-  0%   { background-position: -250% 0; }
-  100% { background-position: 250% 0;  }
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0;  }
+}
+
+/* Stop shimmer during flip for performance */
+.hero.flip-next .hero-shimmer,
+.hero.flip-prev .hero-shimmer {
+  animation: none;
+  opacity: 0;
 }
 
 /* Diagonal badge */
@@ -502,13 +512,13 @@
 }
 
 /* grid flip sync */
-.flip-grid-next { animation: gridFlip .55s ease both; }
-.flip-grid-prev { animation: gridFlip .55s ease both; }
+.flip-grid-next { animation: gridFlip .48s ease both; }
+.flip-grid-prev { animation: gridFlip .48s ease both; }
 
 @keyframes gridFlip {
   0%   { opacity: 1; transform: translateY(0); filter: blur(0px); }
-  46%  { opacity: 0; transform: translateY(15px) scale(0.98); filter: blur(2px); }
-  54%  { opacity: 0; transform: translateY(-15px) scale(0.98); filter: blur(2px); }
+  46%  { opacity: 0; transform: translateY(12px) scale(0.99); filter: blur(1px); }
+  54%  { opacity: 0; transform: translateY(-12px) scale(0.99); filter: blur(1px); }
   100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
 }
 
@@ -706,8 +716,24 @@
    RESPONSIVE
    ═══════════════════════════ */
 @media (max-width: 639px) {
-  .wall-cal { margin: 1rem auto; border-radius: 15px; }
-  .hero { height: 195px; border-radius: 15px 15px 0 0; }
+  .wall-cal { margin: 1rem auto; border-radius: 15px; perspective: 1000px; }
+  .hero { height: 185px; border-radius: 15px 15px 0 0; }
+  .hero.flip-next { animation: flipDownMobile .45s ease-in-out; }
+  .hero.flip-prev { animation: flipUpMobile .45s ease-in-out; }
+
+  @keyframes flipDownMobile {
+    0%   { transform: rotateX(0deg); opacity: 1; }
+    48%  { transform: rotateX(-82deg); opacity: 0; }
+    52%  { transform: rotateX(82deg); opacity: 0; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+  }
+  @keyframes flipUpMobile {
+    0%   { transform: rotateX(0deg); opacity: 1; }
+    48%  { transform: rotateX(82deg); opacity: 0; }
+    52%  { transform: rotateX(-82deg); opacity: 0; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+  }
+
   .badge-mo { font-size: 1.6rem; letter-spacing: 2px; }
   .badge-yr { font-size: .85rem; }
   .spirals { left: 10%; right: 10%; }
@@ -723,7 +749,7 @@
 }
 
 @media (max-width: 400px) {
-  .hero { height: 160px; }
+  .hero { height: 155px; }
   .badge-mo { font-size: 1.25rem; }
   .num { width: 22px; height: 22px; font-size: .7rem; }
   .td-ring { width: 22px; height: 22px; }
